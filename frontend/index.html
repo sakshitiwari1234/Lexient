@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lexient — Learn, Summarize, Remember</title>
+  <meta name="description" content="Lexient turns your PDFs, URLs, and videos into daily digests, flashcards, a concept map, and a knowledge timeline." />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <a class="nav__brand" href="#/home">
+      <img class="nav__logo" src="./assets/logo.svg" alt="" />
+      <span>Lexient</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">      
+      <a href="#/home"    class="nav__link">Home</a>
+      <a href="#/add"     class="nav__link">Add</a>
+      <a href="#/review"  class="nav__link">Review</a>
+      <a href="#/weekly"  class="nav__link">Weekly</a>
+      <a href="#/timeline" class="nav__link">Timeline</a>
+      <a href="#/concept" class="nav__link">Concept Map</a>
+      <a href="#/about"   class="nav__link">About</a>
+    </nav>
+    <div class="nav__right">
+      <button id="themeToggle" class="btn btn--ghost" aria-label="Toggle theme">◐</button>
+      <button id="authOpenBtn" class="btn btn--primary">Login / Sign up</button>
+      <div id="userChip" class="userchip hidden" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+
+  <!-- HOME -->
+  <main id="page-home" class="page is-active" role="main">
+    <!-- Hero with morphing gradients + magnetic cursor -->
+    <section class="hero">
+      <div class="hero__bg">
+        <canvas id="heroFX" aria-hidden="true"></canvas>
+        <div id="magnet" class="magnet" aria-hidden="true"></div>
+      </div>
+      <div class="hero__content">
+        <h1 class="wordmark" aria-label="Lexient">
+          <span>L</span><span>E</span><span>X</span><span>I</span><span>E</span><span>N</span><span>T</span>
+        </h1>
+        <p class="tagline">Drop anything in. Get a <strong>daily digest</strong>, <strong>flashcards</strong>, a <strong>concept map</strong>, and a <strong>knowledge timeline</strong>.</p>
+        <div class="cta">
+          <a href="#/add" class="btn btn--cta">Start with your first source</a>
+          <a href="#how" class="btn btn--ghost" data-scroll>How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Rail (scroll reveals) -->
+    <section class="rail">
+      <article class="rail__card">
+        <h3>Evidence-backed summaries</h3>
+        <p>Every bullet links to its origin chunk. Build trust first.</p>
+      </article>
+      <article class="rail__card">
+        <h3>Concept map</h3>
+        <p>See relationships: prerequisite, causal, part-of.</p>
+      </article>
+      <article class="rail__card">
+        <h3>Active recall</h3>
+        <p>Flashcards with spaced repetition keep memory sharp.</p>
+      </article>
+      <article class="rail__card">
+        <h3>Weekly reflection</h3>
+        <p>Digest + one reflective question to connect ideas.</p>
+      </article>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li><span>1</span> Ingest PDFs / Text / URLs / YouTube.</li>
+        <li><span>2</span> Extract → Chunk → Summarize → Verify.</li>
+        <li><span>3</span> Generate keynotes, flashcards, and a concept map.</li>
+        <li><span>4</span> Weekly digest + question to reflect.</li>
+      </ol>
+      <div class="how__cta">
+        <a class="btn" href="#/concept">Preview Concept Map</a>
+        <a class="btn" href="#/timeline">Open Timeline</a>
+      </div>
+    </section>
+
+    <!-- Marquee (replaces old stats) -->
+    <section class="marquee" aria-label="Highlights">
+      <div class="marquee__track">
+        <span>Evidence-first</span>
+        <span>Concept-aware</span>
+        <span>Low friction</span>
+        <span>Recall-driven</span>
+        <span>Weekly reflection</span>
+        <span>Mobile-ready</span>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testi">
+      <h2>Learners love the flow</h2>
+      <div class="testi__grid">
+        <blockquote>
+          <p>“My reading sticks now. The cards are small but powerful.”</p>
+          <cite>— Research Student</cite>
+        </blockquote>
+        <blockquote>
+          <p>“Concept map makes ‘how topics connect’ obvious.”</p>
+          <cite>— Educator</cite>
+        </blockquote>
+        <blockquote>
+          <p>“Weekly question pushes me to apply, not just recall.”</p>
+          <cite>— Developer</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ (accordion) -->
+    <section class="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Can I use it with YouTube lectures?</summary>
+        <p>Yes. We transcribe, clean, and cite back to segments.</p>
+      </details>
+      <details>
+        <summary>Do flashcards show evidence?</summary>
+        <p>Every card links to supporting chunk IDs.</p>
+      </details>
+      <details>
+        <summary>How do timelines work?</summary>
+        <p>Your daily blocks roll up into a weekly & monthly view.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- ADD -->
+  <main id="page-add" class="page" role="main">
+    <section class="container">
+      <h2>Add Content</h2>
+      <div class="ingest">
+        <div class="ingest__left">
+          <div class="tabs" role="tablist" aria-label="Input">
+            <button class="tab is-active" data-tab="upload">Upload</button>
+            <button class="tab" data-tab="paste">Paste Text</button>
+            <button class="tab" data-tab="url">Website URL</button>
+            <button class="tab" data-tab="yt">YouTube</button>
+          </div>
+
+          <div class="panel is-active" data-panel="upload">
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <p><strong>Drag & Drop</strong> PDFs or videos</p>
+              <p class="muted">…or click to choose</p>
+              <input id="fileInput" type="file" accept=".pdf,video/*" hidden />
+            </div>
+            <button id="chooseFiles" class="btn btn--ghost">Choose Files</button>
+          </div>
+
+          <div class="panel" data-panel="paste">
+            <textarea id="pasteBox" rows="8" class="textarea" placeholder="Paste any text…"></textarea>
+            <button id="ingestTextBtn" class="btn btn--primary">Process Text</button>
+          </div>
+
+          <div class="panel" data-panel="url">
+            <input id="urlInput" class="input" placeholder="https://example.com/article" />
+            <button id="ingestUrlBtn" class="btn btn--primary">Process URL</button>
+          </div>
+
+          <div class="panel" data-panel="yt">
+            <input id="ytInput" class="input" placeholder="YouTube URL or ID" />
+            <button id="ingestYtBtn" class="btn btn--primary">Process YouTube</button>
+          </div>
+        </div>
+
+        <aside class="ingest__right">
+          <h3 class="muted">Ingestion Queue</h3>
+          <ul id="jobList" class="jobs"></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- REVIEW -->
+  <main id="page-review" class="page" role="main">
+    <section class="container">
+      <h2>Review</h2>
+      <div class="review">
+        <div id="reviewCard" class="card"></div>
+        <div class="ratingbar" role="group" aria-label="Rate recall">
+          <button data-rate="1" class="btn">1</button><button data-rate="2" class="btn">2</button>
+          <button data-rate="3" class="btn">3</button><button data-rate="4" class="btn">4</button>
+          <button data-rate="5" class="btn">5</button>
+        </div>
+        <div class="progress"><span id="reviewProgress" style="width:0%"></span></div>
+        <div id="reviewMeta" class="muted"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WEEKLY -->
+  <main id="page-weekly" class="page" role="main">
+    <section class="container">
+      <h2>Weekly Digest</h2>
+      <div class="weeknav">
+        <button id="prevWeek" class="btn btn--ghost">←</button>
+        <div id="weekLabel" class="weeknav__label">Week of —</div>
+        <button id="nextWeek" class="btn btn--ghost">→</button>
+      </div>
+      <article class="card">
+        <h3>TL;DR of the Week</h3>
+        <ul id="digestBullets" class="list"></ul>
+        <div class="chips" id="digestChips"></div>
+        <div class="split">
+          <div><h4>Sources</h4><ul id="digestSources" class="list"></ul></div>
+          <div>
+            <h4>Question of the Week</h4>
+            <details><summary id="qowQuestion">Loading…</summary><p id="qowAnswer" class="muted"></p></details>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- TIMELINE -->
+  <main id="page-timeline" class="page" role="main">
+    <section class="container">
+      <h2>Knowledge Timeline</h2>
+      <div class="timeline">
+        <div class="timeline__rail" id="timelineRail" aria-label="Daily blocks"></div>
+      </div>
+      <p class="muted tiny">Scroll horizontally (Shift+Wheel or drag).</p>
+    </section>
+  </main>
+
+  <!-- CONCEPT MAP -->
+  <main id="page-concept" class="page" role="main">
+    <section class="container">
+      <h2>Concept Map</h2>
+      <div class="mapbar">
+        <button id="mapReset" class="btn btn--ghost">Reset view</button>
+        <button id="mapHint" class="btn btn--ghost">Legend</button>
+      </div>
+      <canvas id="conceptCanvas" class="concept" width="1200" height="640" role="img" aria-label="Interactive concept map"></canvas>
+      <p class="muted tiny">Drag nodes, use mouse wheel to zoom, double-click a node to focus.</p>
+    </section>
+  </main>
+
+  <!-- ABOUT -->
+  <main id="page-about" class="page" role="main">
+    <section class="container">
+      <h2>About Lexient</h2>
+      <p>Lexient is built for lifelong learners: ingest diverse sources, structure them into evidence-backed notes, visualize ideas with a concept map, and remember with spaced repetition.</p>
+      <ul class="list">
+        <li>Focus on pedagogy-aware relationships (prerequisite / causal / part-of).</li>
+        <li>Robust handling for ASR transcripts before knowledge extraction.</li>
+        <li>Traceability: every claim links back to its source chunk.</li>
+      </ul>
+      <p class="muted tiny">This demo UI mirrors the methodology you'll implement on the backend.</p>
+    </section>
+  </main>     
+
+
+
+  <!-- Auth Modal -->
+  <dialog id="authModal" class="modal" aria-labelledby="authTitle">
+    <form method="dialog" class="modal__card">
+      <header class="modal__header">
+        <h3 id="authTitle">Welcome to Lexient</h3>
+        <button class="modal__close" aria-label="Close">✕</button>
+      </header>
+
+      <div class="tabs tabs--line" role="tablist">
+        <button class="tab is-active" data-tab="login">Login</button>
+        <button class="tab" data-tab="signup">Sign up</button>
+      </div>
+
+      <div class="panel is-active" data-panel="login">
+        <label class="label">Email<input type="email" id="loginEmail" class="input" required /></label>
+        <label class="label">Password<input type="password" id="loginPass" class="input" required minlength="6" /></label>
+        <button id="loginBtn" class="btn btn--primary full">Login</button>
+      </div>
+
+      <div class="panel" data-panel="signup">
+        <label class="label">Name<input type="text" id="signupName" class="input" required /></label>
+        <label class="label">Email<input type="email" id="signupEmail" class="input" required /></label>
+        <label class="label">Password<input type="password" id="signupPass" class="input" required minlength="6" /></label>
+        <button id="signupBtn" class="btn btn--cta full">Create Account</button>
+      </div>
+
+      <p class="muted tiny">Demo authentication only (localStorage). Connect your backend later.</p>
+    </form>
+  </dialog>
+
+  <!-- Toasts -->
+  <div id="toastHost" class="toasthost" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="./js/utils.js"></script>
+  <script type="module"  src="./js/router.js"></script>
+  <script type= "module" src="./js/auth.js"></script>
+  <script type="module" src="./js/ingest.js"></script>
+  <script type="module" src="./js/cards.js"></script>
+  <script type="module" src="./js/map.js"></script>
+  <script type= "module" src="./js/app.js"></script>
+</body>
+</html>
+
+
